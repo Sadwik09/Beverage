@@ -1,20 +1,45 @@
 # SIPS: 3D Beverage Showcase
 
-SIPS is an immersive, educational web experience that explores global beverage culture through scroll-driven 3D visuals, interactive data modules, and cinematic UI.
+SIPS is a premium single-page web experience that presents global beverage culture through immersive 3D visuals, interactive storytelling, and data-driven discovery modules.
 
-This project is designed to attract users with motion, storytelling, and a premium visual style while still being fast, accessible, and mobile-friendly.
+The project is educational-first and designed to balance visual impact with maintainable engineering.
 
-## Live Experience Highlights
+## Table of Contents
 
-- Scroll-reactive 3D beverage scene
-- Interactive sections for flavor, ingredients, process, nutrition, and seasonality
-- Modern top navigation with section anchors
-- Rich motion system using Framer Motion
-- Educational-first content (no e-commerce)
+- Project Vision
+- What Users Can Do
+- Website Section Flow
+- Detailed Feature Breakdown
+- Technology Stack
+- Architecture and Folder Structure
+- Data Model Overview
+- Accessibility and SEO
+- Performance Strategy
+- Local Development
+- Production Build and Preview
+- Roadmap Ideas
+- Repository
 
-## Website Structure
+## Project Vision
 
-The page is organized as a single long-form experience:
+SIPS aims to turn beverage education into an interactive digital experience where users can:
+
+- Discover beverage categories with cinematic motion and 3D context
+- Explore flavor profiles, ingredients, process, nutrition, and seasonality
+- Learn through visual interaction instead of static text-heavy pages
+
+## What Users Can Do
+
+- Navigate the complete experience using a top anchored navigation bar
+- Browse beverage categories and open detail overlays
+- Explore an interactive flavor wheel and ingredient modules
+- Review a step-by-step production process timeline
+- Compare nutrition metrics between beverage types
+- Use a seasonal calendar wheel for month-based recommendations
+
+## Website Section Flow
+
+The main flow rendered by the app is:
 
 1. Hero
 2. Stats Bar
@@ -29,34 +54,43 @@ The page is organized as a single long-form experience:
 11. Facts Marquee
 12. Footer
 
-## Core Functionalities
+Note: A `Contact` component is currently mounted in `App.jsx`, but it returns `null` and is reserved for future expansion.
 
-### 1) 3D Beverage Visualization
+## Detailed Feature Breakdown
 
-- Live 3D scene rendered with React Three Fiber and Three.js
-- Beverage appearance responds to scroll context
-- Distinct visual identity for each beverage category
+### 1) Cinematic Hero and Entry Experience
 
-### 2) Beverage Discovery
+- Animated typography and layered atmospheric backgrounds
+- Loading screen with branded sequencing and progress feedback
+- Smooth transition into interactive content sections
 
-- Category browsing via Beverage Types cards
-- Modal-style deep dive for selected items
-- Visual badges and curated descriptions
+### 2) Scroll-Context 3D Beverage Scene
 
-### 3) Flavor Intelligence
+- Built with React Three Fiber and Three.js
+- Active beverage context updates with scroll progress
+- Visual tone and accent color adapt dynamically as users navigate sections
 
-- Interactive flavor wheel to explore taste profiles
-- Sub-flavor tags and matched beverage examples
+### 3) Beverage Discovery and Deep Dive
 
-### 4) Ingredient Exploration
+- Card-based beverage browsing by category
+- Modal overlays for focused information without leaving context
+- Animated transitions and polished micro-interactions
 
-- Ingredient filtering and search
-- Detailed ingredient cards with modal details
-- Keyboard and ARIA-friendly interactions
+### 4) Flavor Wheel Intelligence
 
-### 5) Making Process Timeline
+- Interactive wheel for core flavor dimensions
+- Detail panels for sub-flavors and category associations
+- Animated transitions for selected profiles
 
-The production pipeline shown on the site:
+### 5) Ingredient Exploration
+
+- Ingredient filtering and search behavior
+- Click/keyboard accessible cards with detail modal support
+- Structured content for ingredient origin and role
+
+### 6) Making Process Timeline
+
+The showcased pipeline is:
 
 1. Source
 2. Clean
@@ -65,80 +99,123 @@ The production pipeline shown on the site:
 5. Quality Test
 6. Package and Seal
 
-### 6) Nutrition Comparison
+Each step is presented as an interactive horizontal stage with descriptive context.
 
-- Compare two beverages side by side
-- Visual bars for key metrics
-- Fast switching between categories
+### 7) Nutrition Lab
 
-### 7) Seasonal Recommendation Wheel
+- Side-by-side comparison of beverages
+- Metric-based bars and visual hierarchy for quick reading
+- Fast category switching to encourage exploration
 
-- Circular 12-month calendar interface
-- Month-based seasonal drink suggestions
-- Interactive month selection panel
+### 8) Seasonal Calendar
 
-## Tech Stack
+- Circular month wheel with interactive month selection
+- Seasonal beverage recommendations per selected period
+- Detail panel that updates with contextual suggestions
+
+### 9) Specialties and Facts Modules
+
+- Showcase-style cards highlighting distinctive beverage narratives
+- Continuous facts marquee for educational quick reads
+
+## Technology Stack
+
+### Frontend
 
 - React 18
-- Vite
-- Three.js
-- React Three Fiber
+- Vite 8
 - Framer Motion
 - GSAP
+
+### 3D and Visualization
+
+- Three.js
+- @react-three/fiber
+- @react-three/drei
+- @react-three/postprocessing
+
+### Styling and Build Tooling
+
 - Tailwind CSS
+- PostCSS + Autoprefixer
+- ESLint 9
 
-## Accessibility and UX
-
-- Skip-to-content support
-- ARIA labels on interactive controls
-- Keyboard-friendly components
-- Motion-aware behavior for better usability
-- Strong contrast and readable typography
-
-## Performance Notes
-
-- Lazy-loaded sections and components
-- Suspense boundaries for smoother loading
-- Optimized asset delivery through Vite
-- Lightweight, modular component structure
-
-## Project Architecture
+## Architecture and Folder Structure
 
 ```text
 src/
-	components/
-		3D/         # 3D scene and visual systems
-		layout/     # Navbar and footer
-		modals/     # Overlay and detail dialogs
-		sections/   # Main page sections
-		ui/         # Reusable UI atoms/components
-	data/         # Beverage, nutrition, and metadata sources
-	hooks/        # Custom hooks for behavior and animation
-	utils/        # Shared utility helpers
-	App.jsx       # Main composition root
+  components/
+    3D/          # 3D scene and rendering layers
+    layout/      # Navbar and footer
+    modals/      # Overlay/dialog components
+    sections/    # Primary page sections
+    ui/          # Reusable UI building blocks
+  data/          # Beverage, nutrition, and content data
+  hooks/         # Custom hooks for scroll and view logic
+  utils/         # Shared utility helpers
+  App.jsx        # Application composition root
 ```
 
-## Quick Start
+## Data Model Overview
+
+The project centralizes domain content in `src/data` modules, including:
+
+- Beverage metadata and section mapping for scroll context
+- Nutrition metrics and seasonal recommendations
+- Structured display content for feature sections
+
+This keeps UI components focused on rendering and interaction logic.
+
+## Accessibility and SEO
+
+### Accessibility
+
+- Skip-to-content support
+- Keyboard-accessible interactive controls
+- ARIA labels for major interactive elements
+- Dialog semantics in modal experiences
+
+### SEO
+
+- Semantic page metadata in `index.html`
+- Open Graph tags for social sharing
+- `public/robots.txt` for crawler guidance
+
+## Performance Strategy
+
+- Lazy loading for major sections and heavier modules
+- Suspense boundaries to smooth loading states
+- Focused component granularity for manageable re-renders
+- Vite production optimizations for bundling and delivery
+
+## Local Development
+
+Install dependencies and start development server:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Build for production:
+## Production Build and Preview
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Why This Project Stands Out
+## Available Scripts
 
-- Strong visual storytelling with real interaction depth
-- Balanced blend of design, motion, and engineering
-- Clear educational narrative across every section
-- Portfolio-ready structure for modern frontend and 3D web work
+- `npm run dev` - Start local development server
+- `npm run build` - Generate production build
+- `npm run preview` - Preview built output locally
+- `npm run lint` - Run linting checks
 
-## Repository
+## Roadmap Ideas
 
-GitHub: https://github.com/Sadwik09/Beverage
+- Add analytics dashboard for user interaction insights
+- Reintroduce advanced contact/newsletter section with backend integration
+- Add multilingual content support for global accessibility
+- Add automated visual regression tests for core sections
+
+
