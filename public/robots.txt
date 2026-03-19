@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /_next/
+Crawl-delay: 2
+
+Sitemap: https://beverage-showcase.com/sitemap.xml

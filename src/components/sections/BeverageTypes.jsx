@@ -19,18 +19,6 @@ export default function BeverageTypes({ onSelect }) {
 
   return (
     <section id="beverages" className="section-pad" style={{ padding: '96px 24px', position: 'relative', zIndex: 10 }}>
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          inset: '8% 8% auto',
-          height: 560,
-          borderRadius: 32,
-          background: 'radial-gradient(80% 70% at 50% 40%, rgba(6,8,14,0.72) 0%, rgba(5,6,10,0.2) 60%, transparent 100%)',
-          pointerEvents: 'none',
-          zIndex: -1,
-        }}
-      />
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -50,18 +38,13 @@ export default function BeverageTypes({ onSelect }) {
         {/* Filter bar */}
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 48 }}>
           {FILTERS.map(f => (
-            <button key={f} onClick={() => setFilter(f)} style={{
-              padding: '10px 20px', borderRadius: '999px', border: '1px solid',
-              borderColor: filter === f ? 'rgba(255,255,255,0.44)' : 'rgba(255,255,255,0.14)',
-              background: filter === f
-                ? 'linear-gradient(130deg, rgba(255,255,255,0.18), rgba(255,255,255,0.05))'
-                : 'linear-gradient(130deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02))',
-              color: filter === f ? 'var(--text-primary)' : 'rgba(240,238,234,0.8)',
+            <button key={f} onClick={() => setFilter(f)} aria-label={`Filter beverages by ${f} category`} aria-pressed={filter === f} style={{
+              padding: '8px 20px', borderRadius: '50px', border: '1px solid',
+              borderColor: filter === f ? 'var(--text-primary)' : 'var(--border-subtle)',
+              background: filter === f ? 'rgba(255,255,255,0.08)' : 'transparent',
+              color: filter === f ? 'var(--text-primary)' : 'var(--text-muted)',
               cursor: 'pointer', fontSize: '0.85rem', fontWeight: 500,
-              letterSpacing: '0.02em',
-              boxShadow: filter === f ? '0 10px 24px rgba(0,0,0,0.28)' : 'none',
-              transition: 'all 0.22s ease',
-              backdropFilter: 'blur(10px)',
+              transition: 'all 0.2s',
             }}>
               {f}
             </button>
@@ -75,7 +58,6 @@ export default function BeverageTypes({ onSelect }) {
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
             gap: 24,
-            alignItems: 'stretch',
           }}
         >
           <AnimatePresence mode="popLayout">
@@ -101,78 +83,124 @@ export default function BeverageTypes({ onSelect }) {
 }
 
 function BeverageCard({ bev, onSelect }) {
-  const floatDelay = `${(bev.id.length % 4) * 0.35}s`
-
   return (
-    <GlassCard accent={bev.color} hoverable onClick={() => onSelect(bev)}
-      style={{
-        padding: 26,
-        minHeight: 260,
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 16,
-        overflow: 'hidden',
+    <GlassCard 
+      accent={bev.color} 
+      hoverable 
+      onClick={() => onSelect(bev)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          onSelect(bev)
+        }
+      }}
+      aria-label={`View details for ${bev.name} beverage, ${bev.badge}`}
+      style={{ 
+        padding: 28, 
+        height: '100%', 
+        display: 'flex', 
+        flexDirection: 'column', 
+        gap: 16, 
+        overflow: 'hidden', 
         position: 'relative',
-        justifyContent: 'space-between',
       }}
       className="bev-card"
     >
-      {/* Liquid fill hover effect */}
+      {/* Radial glow blob in top-right corner */}
+      <div 
+        className="card-glow"
+        style={{
+          position: 'absolute',
+          top: '-50%',
+          right: '-50%',
+          width: '200px',
+          height: '200px',
+          borderRadius: '50%',
+          background: `radial-gradient(circle, ${bev.color}40 0%, transparent 70%)`,
+          filter: 'blur(40px)',
+          pointerEvents: 'none',
+          transition: 'opacity 0.3s ease, filter 0.3s ease',
+        }} 
+      />
+
+      {/* Diagonal shine overlay */}
+      <div 
+        className="card-shine"
+        style={{
+          position: 'absolute',
+          top: '-50%',
+          left: '-50%',
+          width: '200%',
+          height: '200%',
+          background: `linear-gradient(135deg, transparent 40%, ${bev.color}20 50%, transparent 60%)`,
+          transform: 'translateX(-100%)',
+          transition: 'transform 0.6s ease',
+          pointerEvents: 'none',
+        }} 
+      />
+
+      {/* Liquid fill base effect */}
       <div style={{
-        position: 'absolute', inset: 0, borderRadius: 16,
-        background: `linear-gradient(175deg, ${bev.color}08 0%, rgba(5,6,10,0) 45%, ${bev.color}18 100%)`,
-        opacity: 0.9,
+        position: 'absolute', 
+        inset: 0, 
+        borderRadius: 16,
+        background: `linear-gradient(to top, ${bev.color}14 0%, transparent 60%)`,
         pointerEvents: 'none',
       }} />
 
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          width: 180,
-          height: 180,
-          top: -70,
-          right: -60,
-          borderRadius: '50%',
-          background: `radial-gradient(circle, ${bev.color}38 0%, transparent 70%)`,
-          filter: 'blur(8px)',
-          pointerEvents: 'none',
-        }}
-      />
-
-      {/* Badge */}
+      {/* Colored badge pill */}
       <span style={{
-        alignSelf: 'flex-start', padding: '4px 12px', borderRadius: '50px',
-        background: `${bev.color}22`, border: `1px solid ${bev.color}44`,
-        color: bev.color, fontSize: '0.7rem', fontWeight: 700,
-        letterSpacing: '0.1em', fontFamily: '"JetBrains Mono", monospace',
+        alignSelf: 'flex-start', 
+        padding: '4px 12px', 
+        borderRadius: '50px',
+        background: `${bev.color}22`, 
+        border: `1px solid ${bev.color}44`,
+        color: bev.color, 
+        fontSize: '0.7rem', 
+        fontWeight: 700,
+        letterSpacing: '0.1em', 
+        fontFamily: '"JetBrains Mono", monospace',
+        position: 'relative',
+        zIndex: 2,
       }}>
         {bev.badge}
       </span>
 
-      {/* Emoji */}
+      {/* Animated floating emoji */}
       <div className="animate-float" style={{
-        fontSize: '3.35rem', textAlign: 'center',
+        fontSize: '3.5rem', 
+        textAlign: 'center',
         filter: `drop-shadow(0 0 16px ${bev.color}66)`,
-        animationDelay: floatDelay,
+        animationDelay: `${Math.random() * 2}s`,
+        position: 'relative',
+        zIndex: 2,
       }}>
         {bev.emoji}
       </div>
 
       {/* Info */}
-      <div style={{ flex: 1 }}>
-        <h3 style={{ fontSize: '2rem', fontWeight: 700, marginBottom: 10, lineHeight: 1.08, letterSpacing: '-0.01em' }}>{bev.name}</h3>
-        <p style={{ color: 'rgba(240,238,234,0.68)', fontSize: '0.86rem', lineHeight: 1.5 }}>{bev.description}</p>
+      <div style={{ flex: 1, position: 'relative', zIndex: 2 }}>
+        <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: 8 }}>{bev.name}</h3>
+        <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', lineHeight: 1.6 }}>{bev.description}</p>
       </div>
 
-      {/* CTA */}
-      <div style={{
-        display: 'flex', alignItems: 'center', gap: 8,
-        color: bev.color, fontSize: '0.95rem', fontWeight: 700,
-        letterSpacing: '0.01em',
-      }}>
-        Explore <span style={{ transition: 'transform 0.2s ease', transform: 'translateX(0px)' }}>→</span>
+      {/* CTA with arrow */}
+      <div 
+        className="card-cta"
+        style={{
+          display: 'flex', 
+          alignItems: 'center', 
+          gap: 8,
+          color: bev.color, 
+          fontSize: '0.875rem', 
+          fontWeight: 600,
+          position: 'relative',
+          zIndex: 2,
+        }}
+      >
+        Explore <span className="card-arrow" style={{ transition: 'transform 0.2s' }}>→</span>
       </div>
     </GlassCard>
   )

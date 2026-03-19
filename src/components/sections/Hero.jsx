@@ -1,23 +1,91 @@
-import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import gsap from 'gsap'
+import GradientButton from '../ui/GradientButton'
 
 const WORDS = ['Discover', 'The', 'World', 'Of', 'Beverages']
 
 export default function Hero({ currentBev }) {
-  const badgeRef = useRef()
   const accent = currentBev?.color || '#60C8FF'
-
-  useEffect(() => {
-    if (!badgeRef.current) return
-    gsap.to(badgeRef.current, { rotation: 360, duration: 20, repeat: -1, ease: 'none' })
-  }, [])
 
   return (
     <section id="hero" style={{
       minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
       position: 'relative', overflow: 'hidden', padding: '0 24px',
     }}>
+      {/* Aurora blob backgrounds */}
+      <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', zIndex: 0 }}>
+        <motion.div
+          animate={{
+            x: ['-20%', '20%', '-20%'],
+            y: ['-10%', '10%', '-10%'],
+            scale: [1, 1.2, 1],
+          }}
+          transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
+          style={{
+            position: 'absolute',
+            top: '10%',
+            left: '10%',
+            width: '600px',
+            height: '600px',
+            borderRadius: '50%',
+            background: `radial-gradient(circle, ${accent}40 0%, transparent 70%)`,
+            filter: 'blur(100px)',
+          }}
+        />
+        <motion.div
+          animate={{
+            x: ['20%', '-20%', '20%'],
+            y: ['10%', '-10%', '10%'],
+            scale: [1.2, 1, 1.2],
+          }}
+          transition={{ duration: 25, repeat: Infinity, ease: 'easeInOut' }}
+          style={{
+            position: 'absolute',
+            top: '40%',
+            right: '10%',
+            width: '500px',
+            height: '500px',
+            borderRadius: '50%',
+            background: 'radial-gradient(circle, #A855F740 0%, transparent 70%)',
+            filter: 'blur(100px)',
+          }}
+        />
+        <motion.div
+          animate={{
+            x: ['-10%', '10%', '-10%'],
+            y: ['20%', '-20%', '20%'],
+            scale: [1, 1.3, 1],
+          }}
+          transition={{ duration: 30, repeat: Infinity, ease: 'easeInOut' }}
+          style={{
+            position: 'absolute',
+            bottom: '10%',
+            left: '30%',
+            width: '550px',
+            height: '550px',
+            borderRadius: '50%',
+            background: 'radial-gradient(circle, #FF950040 0%, transparent 70%)',
+            filter: 'blur(100px)',
+          }}
+        />
+      </div>
+
+      {/* Dot grid overlay */}
+      <div style={{
+        position: 'absolute',
+        inset: 0,
+        backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)',
+        backgroundSize: '40px 40px',
+        zIndex: 1,
+      }} />
+
+      {/* Noise texture */}
+      <div style={{
+        position: 'absolute',
+        inset: 0,
+        backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.9\' numOctaves=\'4\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23n)\' opacity=\'0.03\'/%3E%3C/svg%3E")',
+        zIndex: 1,
+      }} />
+
       {/* Skip to content */}
       <a href="#beverages" style={{
         position: 'absolute', top: -40, left: 16, background: accent, color: '#000',
@@ -31,34 +99,35 @@ export default function Hero({ currentBev }) {
       </a>
 
       <div style={{ textAlign: 'center', position: 'relative', zIndex: 10, maxWidth: 900 }}>
-        {/* Rotating badge */}
-        <div ref={badgeRef} style={{
-          width: 120, height: 120, margin: '0 auto 32px',
-          position: 'relative',
-        }}>
-          <svg viewBox="0 0 120 120" style={{ width: '100%', height: '100%' }}>
-            <defs>
-              <path id="circle-path" d="M 60,60 m -40,0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0" />
-            </defs>
-            <text style={{ fontSize: 11, fill: 'var(--text-muted)', fontFamily: '"DM Sans"', letterSpacing: 3 }}>
-              <textPath href="#circle-path">EXPLORE · DISCOVER · TASTE · </textPath>
-            </text>
-            <circle cx="60" cy="60" r="6" fill={accent} style={{ filter: `drop-shadow(0 0 6px ${accent})` }} />
-          </svg>
-        </div>
+        {/* Eyebrow text */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          style={{
+            fontSize: '0.8rem',
+            letterSpacing: '0.15em',
+            textTransform: 'uppercase',
+            color: 'var(--text-muted)',
+            marginBottom: 24,
+            fontWeight: 500,
+          }}
+        >
+          8 Categories · 5000+ years · One Showcase
+        </motion.div>
 
-        {/* Headline */}
+        {/* Headline with word-by-word animation */}
         <div style={{ overflow: 'hidden' }}>
           <motion.div
             initial="hidden"
             animate="visible"
-            variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
+            variants={{ visible: { transition: { staggerChildren: 0.12 } } }}
             style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0 16px' }}
           >
             {WORDS.map((word, i) => (
               <motion.span
                 key={i}
-                variants={{ hidden: { y: 100, opacity: 0 }, visible: { y: 0, opacity: 1, transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] } } }}
+                variants={{ hidden: { y: 100, opacity: 0 }, visible: { y: 0, opacity: 1, transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } } }}
                 className="font-display"
                 style={{
                   fontSize: 'clamp(3rem, 10vw, 8rem)',
@@ -78,17 +147,33 @@ export default function Hero({ currentBev }) {
         <motion.p
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.6 }}
+          transition={{ delay: 1.2, duration: 0.6 }}
           style={{ color: 'var(--text-muted)', fontSize: '1.1rem', marginTop: 24, maxWidth: 500, margin: '24px auto 0' }}
         >
           An immersive educational journey through 8 beverage categories, their origins, science, and culture.
         </motion.p>
 
+        {/* CTAs */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.5, duration: 0.6 }}
+          style={{ marginTop: 48, display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}
+        >
+          <GradientButton
+            label="Explore Beverages"
+            onClick={() => document.getElementById('beverages')?.scrollIntoView({ behavior: 'smooth' })}
+            variant="primary"
+            accent={accent}
+            accent2="#A855F7"
+          />
+        </motion.div>
+
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-          style={{ marginTop: 48, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}
+          transition={{ delay: 1.8 }}
+          style={{ marginTop: 64, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}
         >
           <span style={{ color: 'var(--text-faint)', fontSize: '0.8rem', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
             Scroll to explore

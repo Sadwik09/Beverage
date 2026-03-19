@@ -12,13 +12,14 @@ export default function AnimatedCounter({ target, prefix = '', suffix = '', deci
     const start = performance.now()
     const tick = (now) => {
       const t = Math.min((now - start) / duration, 1)
+      // Ease-out cubic for smooth deceleration
       const ease = 1 - Math.pow(1 - t, 3)
       const val = (target * ease).toFixed(decimals)
       numRef.current.textContent = prefix + Number(val).toLocaleString() + suffix
       if (t < 1) requestAnimationFrame(tick)
     }
     requestAnimationFrame(tick)
-  }, [inView])
+  }, [inView, target, prefix, suffix, decimals, duration])
 
   return (
     <span ref={ref}>

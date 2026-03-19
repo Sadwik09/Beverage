@@ -1,17 +1,6 @@
 import { useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
-const EXAMPLE_DRINKS = {
-  juice: ['Orange Juice', 'Green Juice', 'Pomegranate Juice'],
-  soda: ['Cola', 'Lemon-Lime Soda', 'Ginger Ale'],
-  tea: ['Green Tea', 'Earl Grey', 'Masala Chai'],
-  coffee: ['Espresso', 'Cappuccino', 'Cold Brew'],
-  energy: ['Classic Energy Drink', 'Sugar-Free Energy', 'Electrolyte Boost'],
-  traditional: ['Sweet Lassi', 'Salted Buttermilk', 'Kefir'],
-  smoothie: ['Berry Smoothie', 'Mango Shake', 'Protein Blend'],
-  water: ['Lemon Mint Water', 'Cucumber Water', 'Berry-Infused Water'],
-}
-
 export default function BeverageModal({ bev, onClose }) {
   useEffect(() => {
     if (!bev) return
@@ -35,8 +24,8 @@ export default function BeverageModal({ bev, onClose }) {
             exit={{ opacity: 0 }}
             onClick={onClose}
             style={{
-              position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.8)',
-              backdropFilter: 'blur(8px)', zIndex: 200,
+              position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.85)',
+              backdropFilter: 'blur(12px)', zIndex: 200, cursor: 'pointer',
             }}
           />
 
@@ -44,162 +33,252 @@ export default function BeverageModal({ bev, onClose }) {
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label={`${bev.name} details`}
+            aria-labelledby="beverage-modal-title"
+            aria-label={`Detailed information about ${bev.name} beverage`}
             initial={{ y: '100%', opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: '100%', opacity: 0 }}
             transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+            onClick={(e) => e.stopPropagation()}
             style={{
               position: 'fixed', bottom: 0, left: 0, right: 0,
-              maxHeight: '90vh', overflowY: 'auto',
-              background: 'var(--bg-secondary)',
+              maxHeight: '92vh', overflowY: 'auto',
+              background: 'var(--bg-primary)',
               borderRadius: '24px 24px 0 0',
               border: '1px solid var(--border-subtle)',
               zIndex: 201,
+              boxShadow: `0 -10px 60px ${bev.color}22`,
             }}
           >
-            {/* Hero band */}
+            {/* Close button */}
+            <button onClick={onClose} aria-label="Close modal" style={{
+              position: 'absolute', top: 24, right: 24,
+              background: 'rgba(255,255,255,0.08)', border: '1px solid var(--border-subtle)',
+              borderRadius: '50%', width: 44, height: 44, cursor: 'pointer',
+              color: 'var(--text-primary)', fontSize: '1.5rem', display: 'flex',
+              alignItems: 'center', justifyContent: 'center',
+              transition: 'all 0.2s', zIndex: 10,
+            }}
+              onMouseEnter={e => { e.target.style.background = 'rgba(255,255,255,0.12)'; e.target.style.transform = 'scale(1.05)' }}
+              onMouseLeave={e => { e.target.style.background = 'rgba(255,255,255,0.08)'; e.target.style.transform = 'scale(1)' }}
+            >×</button>
+
+            {/* Header with emoji + badge + name + tagline */}
             <div style={{
-              background: `linear-gradient(135deg, ${bev.color}22, ${bev.color}08)`,
+              background: `linear-gradient(135deg, ${bev.color}18, ${bev.color}08)`,
               borderBottom: `1px solid ${bev.color}33`,
-              padding: '40px 40px 32px',
+              padding: '48px 40px 40px',
               position: 'relative',
             }}>
-              <button onClick={onClose} aria-label="Close modal" style={{
-                position: 'absolute', top: 20, right: 20,
-                background: 'rgba(255,255,255,0.08)', border: '1px solid var(--border-subtle)',
-                borderRadius: '50%', width: 40, height: 40, cursor: 'pointer',
-                color: 'var(--text-primary)', fontSize: '1.2rem', display: 'flex',
-                alignItems: 'center', justifyContent: 'center',
-              }}>×</button>
-
-              <div style={{ fontSize: '4rem', marginBottom: 16, filter: `drop-shadow(0 0 20px ${bev.color}88)` }}>
-                {bev.emoji}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 24, marginBottom: 16 }}>
+                <div style={{ fontSize: '5rem', filter: `drop-shadow(0 0 24px ${bev.color}88)` }}>
+                  {bev.emoji}
+                </div>
+                <div>
+                  <span style={{
+                    display: 'inline-block',
+                    padding: '6px 14px', 
+                    borderRadius: '50px',
+                    background: `${bev.color}28`, 
+                    border: `1px solid ${bev.color}55`,
+                    color: bev.color, 
+                    fontSize: '0.75rem', 
+                    fontWeight: 700,
+                    letterSpacing: '0.12em', 
+                    fontFamily: '"JetBrains Mono", monospace',
+                    marginBottom: 12,
+                  }}>
+                    {bev.badge}
+                  </span>
+                  <h2 className="font-display" style={{ 
+                    fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', 
+                    letterSpacing: '0.05em', 
+                    color: 'var(--text-primary)',
+                    lineHeight: 1,
+                    marginBottom: 12,
+                  }} id="beverage-modal-title">
+                    {bev.name}
+                  </h2>
+                  <p className="font-accent" style={{ 
+                    color: 'var(--text-muted)', 
+                    fontSize: '1.15rem',
+                    lineHeight: 1.5,
+                  }}>
+                    {bev.tagline}
+                  </p>
+                </div>
               </div>
-              <h2 className="font-display" style={{ fontSize: 'clamp(2rem, 6vw, 4rem)', letterSpacing: '0.05em', color: bev.color }}>
-                {bev.name}
-              </h2>
-              <p style={{ color: 'var(--text-muted)', marginTop: 8, fontSize: '1rem' }}>{bev.tagline}</p>
 
-              {/* Quick stats */}
-              <div style={{ display: 'flex', gap: 24, marginTop: 24, flexWrap: 'wrap' }}>
+              {/* Meta row: Origin / Discovered / Caffeine / Calories */}
+              <div style={{ 
+                display: 'grid', 
+                gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', 
+                gap: 24, 
+                marginTop: 32,
+                padding: '24px',
+                background: 'rgba(0,0,0,0.2)',
+                borderRadius: 12,
+                border: '1px solid rgba(255,255,255,0.05)',
+              }}>
                 {[
-                  { label: 'Origin', val: bev.origin },
-                  { label: 'Discovered', val: bev.discovered },
-                  { label: 'Caffeine', val: bev.caffeine },
-                  { label: 'Calories', val: bev.calories },
+                  { label: 'Origin', val: bev.origin, icon: '🌍' },
+                  { label: 'Discovered', val: bev.discovered, icon: '📅' },
+                  { label: 'Caffeine', val: bev.caffeine, icon: '⚡' },
+                  { label: 'Calories', val: bev.calories, icon: '🔥' },
                 ].map(s => (
                   <div key={s.label}>
-                    <div style={{ color: 'var(--text-faint)', fontSize: '0.7rem', letterSpacing: '0.1em', marginBottom: 4 }}>{s.label}</div>
-                    <div className="font-mono" style={{ color: 'var(--text-primary)', fontSize: '0.85rem' }}>{s.val}</div>
+                    <div style={{ 
+                      color: 'var(--text-faint)', 
+                      fontSize: '0.7rem', 
+                      letterSpacing: '0.12em', 
+                      marginBottom: 6,
+                      textTransform: 'uppercase',
+                    }}>
+                      {s.icon} {s.label}
+                    </div>
+                    <div className="font-mono" style={{ 
+                      color: 'var(--text-primary)', 
+                      fontSize: '0.95rem',
+                      fontWeight: 600,
+                    }}>
+                      {s.val}
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div style={{ padding: '40px', maxWidth: 900, margin: '0 auto' }}>
-              {/* Examples and uses */}
-              <Section title="Examples & Uses" color={bev.color}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
-                  <div style={{
-                    background: 'var(--bg-card)',
-                    border: '1px solid var(--border-subtle)',
-                    borderRadius: 12,
-                    padding: '16px 18px',
-                  }}>
-                    <div style={{ color: 'var(--text-faint)', fontSize: '0.72rem', letterSpacing: '0.1em', marginBottom: 8 }}>
-                      EXAMPLE BEVERAGES
-                    </div>
-                    <div style={{ color: 'var(--text-primary)', fontSize: '0.9rem', lineHeight: 1.6 }}>
-                      {(EXAMPLE_DRINKS[bev.id] || [bev.name]).join(' · ')}
-                    </div>
-                  </div>
-
-                  <div style={{
-                    background: 'var(--bg-card)',
-                    border: '1px solid var(--border-subtle)',
-                    borderRadius: 12,
-                    padding: '16px 18px',
-                  }}>
-                    <div style={{ color: 'var(--text-faint)', fontSize: '0.72rem', letterSpacing: '0.1em', marginBottom: 8 }}>
-                      COMMON USES
-                    </div>
-                    <div style={{ color: 'var(--text-primary)', fontSize: '0.9rem', lineHeight: 1.6 }}>
-                      {(bev.benefits || []).slice(0, 3).map(b => b.title).join(' · ') || 'Daily refreshment'}
-                    </div>
-                  </div>
+            <div style={{ padding: '48px 40px', maxWidth: 900, margin: '0 auto' }}>
+              {/* Multi-paragraph brand story */}
+              <Section title="Brand Story" color={bev.color}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+                  <p style={{ color: 'var(--text-muted)', lineHeight: 1.9, fontSize: '1.05rem' }}>
+                    {bev.history}
+                  </p>
+                  <p style={{ color: 'var(--text-muted)', lineHeight: 1.9, fontSize: '1.05rem' }}>
+                    {bev.history2}
+                  </p>
+                  <p style={{ color: 'var(--text-muted)', lineHeight: 1.9, fontSize: '1.05rem' }}>
+                    {bev.history3}
+                  </p>
                 </div>
               </Section>
 
-              {/* History */}
-              <Section title="Origin & History" color={bev.color}>
-                <p style={{ color: 'var(--text-muted)', lineHeight: 1.8, marginBottom: 16 }}>{bev.history}</p>
-                <p style={{ color: 'var(--text-muted)', lineHeight: 1.8, marginBottom: 16 }}>{bev.history2}</p>
-                <p style={{ color: 'var(--text-muted)', lineHeight: 1.8 }}>{bev.history3}</p>
-              </Section>
-
-              {/* Ingredients */}
-              <Section title="Key Ingredients" color={bev.color}>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-                  {bev.ingredients.map(ing => (
+              {/* Ingredients tag cloud */}
+              <Section title="Ingredients" color={bev.color}>
+                <div style={{ 
+                  display: 'flex', 
+                  flexWrap: 'wrap', 
+                  gap: 12,
+                  padding: '24px',
+                  background: 'var(--bg-card)',
+                  borderRadius: 12,
+                  border: '1px solid var(--border-subtle)',
+                }}>
+                  {bev.ingredients.map((ing, i) => (
                     <span key={ing} style={{
-                      padding: '6px 16px', borderRadius: '50px',
-                      background: `${bev.color}18`, border: `1px solid ${bev.color}44`,
-                      color: bev.color, fontSize: '0.85rem',
-                    }}>{ing}</span>
+                      padding: '8px 18px', 
+                      borderRadius: '50px',
+                      background: `${bev.color}${['18', '22', '15', '20'][i % 4]}`, 
+                      border: `1px solid ${bev.color}44`,
+                      color: bev.color, 
+                      fontSize: ['0.95rem', '0.85rem', '1rem', '0.9rem'][i % 4],
+                      fontWeight: 500,
+                      transition: 'all 0.2s',
+                      cursor: 'default',
+                    }}
+                      onMouseEnter={e => { 
+                        e.target.style.transform = 'scale(1.05)'; 
+                        e.target.style.background = `${bev.color}35`;
+                      }}
+                      onMouseLeave={e => { 
+                        e.target.style.transform = 'scale(1)'; 
+                        e.target.style.background = `${bev.color}${['18', '22', '15', '20'][i % 4]}`;
+                      }}
+                    >
+                      {ing}
+                    </span>
                   ))}
                 </div>
               </Section>
 
-              {/* Preparation */}
-              <Section title="Preparation Method" color={bev.color}>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                  {bev.steps.map(s => (
-                    <div key={s.step} style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
-                      <div style={{
-                        width: 32, height: 32, borderRadius: '50%', flexShrink: 0,
-                        background: `${bev.color}22`, border: `1px solid ${bev.color}66`,
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        color: bev.color, fontSize: '0.8rem', fontWeight: 700,
-                      }}>{s.step}</div>
-                      <div>
-                        <div style={{ fontWeight: 600, marginBottom: 4 }}>{s.title}
-                          {s.time !== '—' && <span className="font-mono" style={{ color: 'var(--text-faint)', fontSize: '0.75rem', marginLeft: 8 }}>{s.time}</span>}
-                        </div>
-                        <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', lineHeight: 1.6 }}>{s.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </Section>
-
-              {/* Benefits */}
+              {/* 2-column benefits grid with icons */}
               <Section title="Health Benefits" color={bev.color}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16 }}>
+                <div style={{ 
+                  display: 'grid', 
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', 
+                  gap: 20,
+                }}>
                   {bev.benefits.map(b => (
                     <div key={b.title} style={{
-                      background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
-                      borderRadius: 12, padding: '16px 20px',
-                    }}>
-                      <div style={{ fontSize: '1.5rem', marginBottom: 8 }}>{b.icon}</div>
-                      <div style={{ fontWeight: 700, marginBottom: 4, fontSize: '0.9rem' }}>{b.title}</div>
-                      <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', lineHeight: 1.5 }}>{b.desc}</p>
+                      background: 'var(--bg-card)', 
+                      border: '1px solid var(--border-subtle)',
+                      borderRadius: 12, 
+                      padding: '24px',
+                      transition: 'all 0.3s',
+                    }}
+                      onMouseEnter={e => {
+                        e.currentTarget.style.borderColor = `${bev.color}44`;
+                        e.currentTarget.style.transform = 'translateY(-4px)';
+                        e.currentTarget.style.boxShadow = `0 8px 24px ${bev.color}22`;
+                      }}
+                      onMouseLeave={e => {
+                        e.currentTarget.style.borderColor = 'var(--border-subtle)';
+                        e.currentTarget.style.transform = 'translateY(0)';
+                        e.currentTarget.style.boxShadow = 'none';
+                      }}
+                    >
+                      <div style={{ fontSize: '2rem', marginBottom: 12 }}>{b.icon}</div>
+                      <div style={{ fontWeight: 700, marginBottom: 8, fontSize: '1.05rem', color: bev.color }}>
+                        {b.title}
+                      </div>
+                      <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.6 }}>
+                        {b.desc}
+                      </p>
                     </div>
                   ))}
                 </div>
               </Section>
 
-              {/* Fun facts */}
-              <Section title="Fun Facts" color={bev.color}>
-                <div style={{ display: 'flex', gap: 16, overflowX: 'auto', paddingBottom: 8 }}>
-                  {bev.facts.map((f, i) => (
+              {/* Did You Know? facts section with left-border accent */}
+              <Section title="Did You Know?" color={bev.color}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+                  {bev.facts.map((fact, i) => (
                     <div key={i} style={{
-                      minWidth: 240, background: `${bev.color}0f`,
-                      border: `1px solid ${bev.color}33`, borderRadius: 12, padding: '20px',
-                      flexShrink: 0,
+                      borderLeft: `4px solid ${bev.color}`,
+                      paddingLeft: 24,
+                      paddingTop: 16,
+                      paddingBottom: 16,
+                      background: `${bev.color}08`,
+                      borderRadius: '0 8px 8px 0',
+                      position: 'relative',
                     }}>
-                      <div style={{ color: bev.color, fontSize: '1.5rem', marginBottom: 10 }}>💡</div>
-                      <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', lineHeight: 1.6 }}>{f}</p>
+                      <div style={{
+                        position: 'absolute',
+                        left: -12,
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        width: 24,
+                        height: 24,
+                        borderRadius: '50%',
+                        background: bev.color,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: '0.75rem',
+                        fontWeight: 700,
+                        color: '#000',
+                      }}>
+                        {i + 1}
+                      </div>
+                      <p style={{ 
+                        color: 'var(--text-primary)', 
+                        fontSize: '1rem', 
+                        lineHeight: 1.7,
+                        margin: 0,
+                      }}>
+                        {fact}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -208,12 +287,20 @@ export default function BeverageModal({ bev, onClose }) {
               {/* Cultural significance */}
               <Section title="Cultural Significance" color={bev.color}>
                 <blockquote style={{
-                  borderLeft: `3px solid ${bev.color}`,
-                  paddingLeft: 20, margin: 0,
-                  color: 'var(--text-muted)', fontSize: '1rem',
-                  fontFamily: '"Playfair Display", serif', fontStyle: 'italic', lineHeight: 1.8,
+                  borderLeft: `4px solid ${bev.color}`,
+                  paddingLeft: 24,
+                  paddingTop: 20,
+                  paddingBottom: 20,
+                  margin: 0,
+                  background: `${bev.color}05`,
+                  borderRadius: '0 12px 12px 0',
+                  color: 'var(--text-muted)', 
+                  fontSize: '1.1rem',
+                  fontFamily: '"Playfair Display", serif', 
+                  fontStyle: 'italic', 
+                  lineHeight: 1.8,
                 }}>
-                  {bev.cultural}
+                  "{bev.cultural}"
                 </blockquote>
               </Section>
             </div>
@@ -226,9 +313,25 @@ export default function BeverageModal({ bev, onClose }) {
 
 function Section({ title, color, children }) {
   return (
-    <div style={{ marginBottom: 40 }}>
-      <h3 style={{ fontSize: '0.75rem', letterSpacing: '0.15em', color, marginBottom: 20, fontWeight: 700 }}>
-        {title.toUpperCase()}
+    <div style={{ marginBottom: 48 }}>
+      <h3 style={{ 
+        fontSize: '0.8rem', 
+        letterSpacing: '0.15em', 
+        color, 
+        marginBottom: 24, 
+        fontWeight: 700,
+        textTransform: 'uppercase',
+        display: 'flex',
+        alignItems: 'center',
+        gap: 12,
+      }}>
+        <span style={{
+          width: 32,
+          height: 2,
+          background: color,
+          display: 'inline-block',
+        }} />
+        {title}
       </h3>
       {children}
     </div>

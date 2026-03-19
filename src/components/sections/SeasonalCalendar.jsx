@@ -19,11 +19,10 @@ function getSeasonColor(month) {
 
 export default function SeasonalCalendar() {
   const [active, setActive] = useState(null)
-  const currentMonth = new Date().getMonth() + 1
-  const cx = 200, cy = 200, r = 160, innerR = 80
+  const cx = 240, cy = 240, r = 190, innerR = 100
 
   return (
-    <section style={{ padding: '96px 24px', position: 'relative', zIndex: 10 }}>
+    <section id="seasonal" style={{ padding: '96px 24px', position: 'relative', zIndex: 10 }}>
       <div style={{ maxWidth: 1000, margin: '0 auto' }}>
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -38,14 +37,13 @@ export default function SeasonalCalendar() {
         </motion.div>
 
         <div style={{ display: 'flex', gap: 48, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
-          <svg width={400} height={400} viewBox="0 0 400 400" style={{ maxWidth: '100%' }}>
+          <svg width={480} height={480} viewBox="0 0 480 480" style={{ maxWidth: '100%' }}>
             {MONTHS.map((month, i) => {
               const monthNum = i + 1
               const total = 12
               const startAngle = (i / total) * Math.PI * 2 - Math.PI / 2
               const endAngle = ((i + 1) / total) * Math.PI * 2 - Math.PI / 2
               const isActive = active === monthNum
-              const isCurrent = monthNum === currentMonth
               const color = getSeasonColor(monthNum)
               const outerR = isActive ? r + 10 : r
 
@@ -68,20 +66,14 @@ export default function SeasonalCalendar() {
                   <path
                     d={`M ${x1} ${y1} L ${x2} ${y2} A ${outerR} ${outerR} 0 0 1 ${x3} ${y3} L ${x4} ${y4} A ${innerR} ${innerR} 0 0 0 ${x1} ${y1} Z`}
                     fill={isActive ? color : `${color}33`}
-                    stroke={isCurrent ? color : `${color}66`}
-                    strokeWidth={isCurrent ? 2 : 0.5}
-                    style={{ transition: 'all 0.3s', filter: isCurrent ? `drop-shadow(0 0 6px ${color})` : 'none' }}
+                    stroke={`${color}66`}
+                    strokeWidth={0.5}
+                    style={{ transition: 'all 0.3s' }}
                   />
                   <text x={lx} y={ly} textAnchor="middle" dominantBaseline="middle"
                     style={{ fontSize: 10, fill: isActive ? '#000' : 'rgba(255,255,255,0.7)', fontFamily: '"DM Sans"', fontWeight: 600, pointerEvents: 'none' }}>
                     {month}
                   </text>
-                  {isCurrent && (
-                    <circle cx={lx} cy={ly - 14} r="3" fill={color}>
-                      <animate attributeName="r" values="3;5;3" dur="1.5s" repeatCount="indefinite" />
-                      <animate attributeName="opacity" values="1;0.5;1" dur="1.5s" repeatCount="indefinite" />
-                    </circle>
-                  )}
                 </g>
               )
             })}

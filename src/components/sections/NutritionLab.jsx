@@ -35,7 +35,7 @@ export default function NutritionLab() {
   const colorB = BEVERAGES.find(b => b.id === bevB)?.color || '#FF2D78'
 
   return (
-    <section style={{ padding: '96px 24px', position: 'relative', zIndex: 10, background: 'var(--bg-secondary)' }}>
+    <section id="nutrition" style={{ padding: '96px 24px', position: 'relative', zIndex: 10, background: 'var(--bg-secondary)' }}>
       <div style={{ maxWidth: 1000, margin: '0 auto' }}>
         <motion.div
           initial={{ opacity: 0, y: 40 }}

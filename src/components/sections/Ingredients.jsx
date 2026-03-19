@@ -83,7 +83,12 @@ export default function Ingredients({ onIngredientSelect }) {
 
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 24 }}>
           {CATS.map(c => (
-            <button key={c} onClick={() => setFilter(c)} style={{
+            <button 
+              key={c} 
+              onClick={() => setFilter(c)} 
+              aria-label={`Filter ingredients by ${c} category`}
+              aria-pressed={filter === c}
+              style={{
               padding: '8px 20px', borderRadius: '50px', border: '1px solid',
               borderColor: filter === c ? 'var(--text-primary)' : 'var(--border-subtle)',
               background: filter === c ? 'rgba(255,255,255,0.08)' : 'transparent',
@@ -98,6 +103,7 @@ export default function Ingredients({ onIngredientSelect }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search ingredient name, origin, flavor, health, or scientific name"
+            aria-label="Search ingredients by name, origin, flavor, health benefits, or scientific name"
             style={{
               width: '100%',
               background: 'rgba(255,255,255,0.04)',
@@ -130,6 +136,7 @@ export default function Ingredients({ onIngredientSelect }) {
               onClick={() => openDetails(ing)}
               role="button"
               tabIndex={0}
+              aria-label={`View details for ${ing.name}, ${ing.category} ingredient from ${ing.origin}`}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault()
@@ -214,6 +221,7 @@ export default function Ingredients({ onIngredientSelect }) {
                   </div>
                   <button
                     onClick={() => setSelectedIngredient(null)}
+                    aria-label={`Close ${selectedIngredient.name} details`}
                     style={{
                       background: 'transparent',
                       border: '1px solid var(--border-subtle)',

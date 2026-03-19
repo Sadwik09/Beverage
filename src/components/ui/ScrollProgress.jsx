@@ -29,8 +29,8 @@ export default function ScrollProgress() {
         height: '100%',
         width: `${progress * 100}%`,
         background: color,
-        transition: 'background-color 0.5s ease',
-        boxShadow: `0 0 8px ${color}`,
+        transition: 'background-color 0.5s ease, width 0.1s ease-out',
+        boxShadow: `0 0 12px ${color}, 0 0 24px ${color}66`,
       }} />
     </div>
   )

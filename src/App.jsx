@@ -3,13 +3,16 @@ import { useScrollProgress } from './hooks/useScrollProgress'
 import { BEVERAGES, SECTION_SCROLL_MAP } from './data/beverages'
 import { inverseLerp } from './utils/lerp'
 
+import LoadingScreen from './components/ui/LoadingScreen'
 import ScrollProgress from './components/ui/ScrollProgress'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import Hero from './components/sections/Hero'
+import StatsBar from './components/sections/StatsBar'
 import BeverageModal from './components/modals/BeverageModal'
 
 const BeverageScene = lazy(() => import('./components/3D/BeverageScene'))
+const BeverageMarquee = lazy(() => import('./components/sections/BeverageMarquee'))
 const BeverageTypes = lazy(() => import('./components/sections/BeverageTypes'))
 const FlavorWheel = lazy(() => import('./components/sections/FlavorWheel'))
 const Ingredients = lazy(() => import('./components/sections/Ingredients'))
@@ -18,6 +21,7 @@ const NutritionLab = lazy(() => import('./components/sections/NutritionLab'))
 const SeasonalCalendar = lazy(() => import('./components/sections/SeasonalCalendar'))
 const Specialties = lazy(() => import('./components/sections/Specialties'))
 const FactsMarquee = lazy(() => import('./components/sections/FactsMarquee'))
+const Contact = lazy(() => import('./components/sections/Contact'))
 
 function getCurrentBev(progress) {
   const sections = SECTION_SCROLL_MAP
@@ -46,6 +50,11 @@ export default function App() {
 
   return (
     <>
+      {/* Skip to content link for accessibility */}
+      <a href="#main-content" className="sr-only">
+        Skip to main content
+      </a>
+      <LoadingScreen />
       <ScrollProgress />
       <Navbar currentBev={currentBev} />
 
@@ -71,8 +80,10 @@ export default function App() {
       {/* Page content */}
       <main id="main-content" style={{ position: 'relative', zIndex: 10 }}>
         <Hero currentBev={currentBev} />
+        <StatsBar />
 
         <Suspense fallback={<SectionLoader />}>
+          <BeverageMarquee />
           <BeverageTypes onSelect={setSelectedBev} />
           <FlavorWheel />
           <Ingredients />
@@ -81,6 +92,7 @@ export default function App() {
           <SeasonalCalendar />
           <Specialties />
           <FactsMarquee />
+          <Contact />
         </Suspense>
       </main>
 
