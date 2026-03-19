@@ -1,152 +1,144 @@
-# 🥤 3D Beverage Showcase
+# SIPS: 3D Beverage Showcase
 
-An immersive, educational single-page website showcasing 8 beverage categories with stunning 3D animations powered by React Three Fiber.
+SIPS is an immersive, educational web experience that explores global beverage culture through scroll-driven 3D visuals, interactive data modules, and cinematic UI.
 
-## 🎨 Features
+This project is designed to attract users with motion, storytelling, and a premium visual style while still being fast, accessible, and mobile-friendly.
 
-### 8 Beverage Categories with Unique 3D Animations
+## Live Experience Highlights
 
-1. **💧 Infused Waters** - Falling droplets with pulsing opacity
-2. **🍊 Fresh Juices** - Floating pulp particles with orbital rotation
-3. **🥤 Carbonated Drinks** - Rising bubbles with sine-wave opacity
-4. **🍵 Tea** - Gentle steam wisps drifting upward
-5. **☕ Coffee** - Rich steam particles with horizontal drift
-6. **⚡ Energy Drinks** - Electric line segments with rapid fade
-7. **🏺 Traditional Drinks** - Soft floating orbs with slow movement
-8. **🥤 Smoothies & Shakes** - Spiral swirl particles with wave motion
+- Scroll-reactive 3D beverage scene
+- Interactive sections for flavor, ingredients, process, nutrition, and seasonality
+- Modern top navigation with section anchors
+- Rich motion system using Framer Motion
+- Educational-first content (no e-commerce)
 
-### Interactive Sections
+## Website Structure
 
-- **Hero** - Split-text animation with rotating badge
-- **Statistics Bar** - Animated counters (2000+ beverages, 50+ countries)
-- **Beverage Cards** - Filterable grid with glassmorphism hover effects
-- **Flavor Wheel** - Interactive SVG wheel with 6 flavor profiles
-- **Ingredients Lab** - 24 flip cards with nutritional data
-- **Making Process** - Horizontal scroll timeline (6 steps)
-- **Global Origins Map** - SVG world map with pulsing location dots
-- **Nutrition Lab** - Side-by-side beverage comparison tool
-- **Seasonal Calendar** - Circular 12-month drink recommendations
-- **Specialties** - 4 feature cards with grain texture
-- **Facts Marquee** - Dual-row infinite scroll
+The page is organized as a single long-form experience:
 
-## 🛠️ Tech Stack
+1. Hero
+2. Stats Bar
+3. Beverage Marquee
+4. Beverage Types
+5. Flavor Wheel
+6. Ingredients
+7. Making Process
+8. Nutrition Lab
+9. Seasonal Calendar
+10. Specialties
+11. Facts Marquee
+12. Footer
 
-- **React 18** - UI framework
-- **Vite** - Build tool
-- **React Three Fiber** - 3D rendering
-- **@react-three/drei** - 3D helpers (Stars, Environment)
-- **@react-three/postprocessing** - Bloom & chromatic aberration
-- **Three.js** - WebGL library
-- **GSAP** - Scroll-triggered animations
-- **Framer Motion** - UI animations
-- **Tailwind CSS** - Styling
+## Core Functionalities
 
-## 🚀 Getting Started
+### 1) 3D Beverage Visualization
+
+- Live 3D scene rendered with React Three Fiber and Three.js
+- Beverage appearance responds to scroll context
+- Distinct visual identity for each beverage category
+
+### 2) Beverage Discovery
+
+- Category browsing via Beverage Types cards
+- Modal-style deep dive for selected items
+- Visual badges and curated descriptions
+
+### 3) Flavor Intelligence
+
+- Interactive flavor wheel to explore taste profiles
+- Sub-flavor tags and matched beverage examples
+
+### 4) Ingredient Exploration
+
+- Ingredient filtering and search
+- Detailed ingredient cards with modal details
+- Keyboard and ARIA-friendly interactions
+
+### 5) Making Process Timeline
+
+The production pipeline shown on the site:
+
+1. Source
+2. Clean
+3. Extract
+4. Blend
+5. Quality Test
+6. Package and Seal
+
+### 6) Nutrition Comparison
+
+- Compare two beverages side by side
+- Visual bars for key metrics
+- Fast switching between categories
+
+### 7) Seasonal Recommendation Wheel
+
+- Circular 12-month calendar interface
+- Month-based seasonal drink suggestions
+- Interactive month selection panel
+
+## Tech Stack
+
+- React 18
+- Vite
+- Three.js
+- React Three Fiber
+- Framer Motion
+- GSAP
+- Tailwind CSS
+
+## Accessibility and UX
+
+- Skip-to-content support
+- ARIA labels on interactive controls
+- Keyboard-friendly components
+- Motion-aware behavior for better usability
+- Strong contrast and readable typography
+
+## Performance Notes
+
+- Lazy-loaded sections and components
+- Suspense boundaries for smoother loading
+- Optimized asset delivery through Vite
+- Lightweight, modular component structure
+
+## Project Architecture
+
+```text
+src/
+	components/
+		3D/         # 3D scene and visual systems
+		layout/     # Navbar and footer
+		modals/     # Overlay and detail dialogs
+		sections/   # Main page sections
+		ui/         # Reusable UI atoms/components
+	data/         # Beverage, nutrition, and metadata sources
+	hooks/        # Custom hooks for behavior and animation
+	utils/        # Shared utility helpers
+	App.jsx       # Main composition root
+```
+
+## Quick Start
 
 ```bash
-# Install dependencies
 npm install
-
-# Start dev server
 npm run dev
+```
 
-# Build for production
+Build for production:
+
+```bash
 npm run build
-
-# Preview production build
 npm run preview
 ```
 
-## 📐 3D Animation System
+## Why This Project Stands Out
 
-Each beverage has a unique scroll-triggered 3D transformation:
+- Strong visual storytelling with real interaction depth
+- Balanced blend of design, motion, and engineering
+- Clear educational narrative across every section
+- Portfolio-ready structure for modern frontend and 3D web work
 
-| Beverage | Position | Rotation | Scale | Particle Effect |
-|----------|----------|----------|-------|-----------------|
-| Water | (0, 0.2, 0) | 0.5 rad | 1.05 | Falling droplets |
-| Juice | (-2.5, 0.3, 0) | -0.8 rad | 1.1 | Floating pulp |
-| Soda | (2.5, -0.2, 0) | 1.2 rad | 1.15 | Rising bubbles |
-| Tea | (-1.5, 0.4, 0) | -1.0 rad | 1.0 | Gentle steam |
-| Coffee | (1.8, 0.5, 0) | 0.8 rad | 0.95 | Rich steam |
-| Energy | (-2.2, 0, 0) | -1.5 rad | 1.2 | Electric lines |
-| Traditional | (2.0, -0.3, 0) | 1.5 rad | 1.0 | Soft orbs |
-| Smoothie | (0, 0.2, 0) | π rad | 1.08 | Spiral swirl |
+## Repository
 
-## 🎯 Design System
-
-### Colors
-- Juice: `#FF9500` (amber orange)
-- Soda: `#00CFFF` (electric cyan)
-- Coffee: `#C8854A` (warm espresso)
-- Energy: `#39FF14` (neon lime)
-- Traditional: `#E8C99E` (earthy cream)
-- Smoothie: `#A855F7` (electric violet)
-- Water: `#60C8FF` (glacier blue)
-- Tea: `#E8C99E` (golden honey)
-
-### Typography
-- **Display**: Bebas Neue (headlines)
-- **Body**: DM Sans (content)
-- **Accent**: Playfair Display Italic (quotes)
-- **Mono**: JetBrains Mono (data labels)
-
-## ♿ Accessibility
-
-- `prefers-reduced-motion` support
-- Keyboard navigation (Tab, Escape)
-- ARIA labels on interactive elements
-- Focus management in modals
-- Skip to content link
-- AA color contrast (4.5:1 minimum)
-
-## 📱 Responsive Design
-
-- **Mobile** (<480px): Simplified 3D, 1 column grid
-- **Tablet** (480-768px): Low-poly 3D, 2 column grid
-- **Desktop** (768-1024px): Full 3D with reduced particles, 3 columns
-- **Large** (>1024px): Full experience, 4-5 columns
-
-## 🎭 Performance Optimizations
-
-- Code splitting with React.lazy
-- Suspense boundaries for 3D scenes
-- LOD (Level of Detail) based on scroll velocity
-- `frameloop="demand"` for R3F
-- Font preloading with `font-display: swap`
-- GSAP context cleanup
-- Intersection Observer for animations
-
-## 📦 Project Structure
-
-```
-src/
-├── components/
-│   ├── 3D/              # Three.js components
-│   ├── layout/          # Navbar, Footer
-│   ├── sections/        # Page sections
-│   ├── ui/              # Reusable UI components
-│   └── modals/          # Modal overlays
-├── data/                # Beverage, ingredient, nutrition data
-├── hooks/               # Custom React hooks
-├── utils/               # Helper functions
-└── App.jsx              # Main app component
-```
-
-## 🌟 Key Features
-
-- **Zero E-commerce** - Purely educational content
-- **Scroll-Driven 3D** - Bottle transforms based on scroll position
-- **Dynamic Lighting** - Point lights change color per beverage
-- **Particle Systems** - 8 unique particle effects
-- **Glassmorphism UI** - Frosted glass aesthetic
-- **Post-Processing** - Bloom and chromatic aberration
-- **Smooth Transitions** - GSAP-powered animations
-- **Modal Deep-Dives** - Full beverage details with history
-
-## 📄 License
-
-Educational project - all content for demonstration purposes only.
-
-## 🙏 Credits
-
-Built with React, Three.js, and modern web technologies.
+GitHub: https://github.com/Sadwik09/Beverage
